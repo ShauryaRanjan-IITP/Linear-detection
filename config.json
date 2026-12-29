@@ -1,0 +1,43 @@
+{
+  "PAD": 100,
+  "S_MIN": 51,
+  "S_MAX": 100,
+  "THRESHOLD": 0.35,
+  "OVERLAP": 0.2,
+  "CLIP_LIMIT": 10.0,
+  "TILE_SIZE": 31,
+  "ALPHA": 5.0,
+  "EPS": 1e-06,
+  "NUM_SIGMA": 10,
+  "CANNY_VAR": 15.0,
+  "CANNY_MAXERR": 0.01,
+  "CANNY_LO": 5000,
+  "CANNY_HI": 12000,
+  "CANNY_AP": 7,
+  "CANNY_L2": true,
+  "DIL_SHAPE": "Ellipse",
+  "DIL_K": 5,
+  "DIL_I": 1,
+  "MASK_CONN": "Cross",
+  "MASK_ERODE": 0,
+  "MASK_DILATE": 0,
+  "MASK_OVERLAY": 1,
+  "MASK_INVERT": 0,
+  "INPAINT_METHOD": "TELEA",
+  "INPAINT_R": 50,
+  "ROWS": 3,
+  "COLS": 5,
+  "roi_rect": [
+    [
+      758,
+      80
+    ],
+    [
+      1874,
+      1506
+    ]
+  ],
+  "rotation": 270,
+  "flip_h": false,
+  "flip_v": false
+}
