@@ -127,35 +127,19 @@ C = {
 
 # ── DEFAULT PARAMETERS ────────────────────────────────────────────────
 DEFAULTS = dict(
-    PAD=100,
-    S_MIN=51,
-    S_MAX=100,
-    THRESHOLD=0.35,
-    OVERLAP=0.2,
-    CLIP_LIMIT=10.0,
-    TILE_SIZE=31,
-    ALPHA=5.0,
-    EPS=1e-06,
-    NUM_SIGMA=10,
-    CANNY_VAR=15,
-    CANNY_MAXERR=0.01,
-    CANNY_LO=5000,
-    CANNY_HI=12000,
-    CANNY_AP=7,
-    CANNY_L2=True,
-    DIL_SHAPE='Ellipse',
-    DIL_K=5,
-    DIL_I=1,
-    MASK_CONN='Cross',
-    MASK_ERODE=0,
-    MASK_DILATE=0,
-    MASK_OVERLAY=1,
-    MASK_INVERT=0,
-    INPAINT_METHOD='TELEA',
-    INPAINT_R=50,
-    ROWS=3,
-    COLS=5,
-    PIXEL_PER_MM=3.73,
+    PAD=93, S_MIN=47, S_MAX=93,
+    THRESHOLD=0.40, OVERLAP=0.20,
+    CLIP_LIMIT=3.0, TILE_SIZE=8,
+    ALPHA=2.0, EPS=1e-6, NUM_SIGMA=10,
+
+    CANNY_VAR=1.0, CANNY_MAXERR=0.01,
+    CANNY_LO=50, CANNY_HI=150, CANNY_AP=3, CANNY_L2=False,
+    DIL_SHAPE="Ellipse", DIL_K=3, DIL_I=1,
+    MASK_CONN="Cross", MASK_ERODE=0, MASK_DILATE=0,
+    MASK_OVERLAY=1, MASK_INVERT=0,
+    INPAINT_METHOD="TELEA", INPAINT_R=5,ROWS=3,COLS=5,
+
+    PIXEL_PER_MM=3.73,  # pixels per millimeter (adjusted for your images: 50px ≈ 13.4mm)
 )
 
 MAX_STEP = 18   # steps are 0 … 18 (19 steps total)
@@ -1672,11 +1656,6 @@ class BlobGUI(tk.Tk):
         self._msg_queue.put(("PROGRESS_START", total))
         self._progress_current = 0
 
-        # Reload the directory-local config for every batch run.
-        if not self._load_config():
-            self._msg_queue.put("BATCH ABORTED: Could not load local config.json")
-            return
-
         params = self._get_params()
         defect_rows: list[dict] = []          # rows for the report
         defective_files: list[str] = []       # filenames with detected defects
@@ -2054,18 +2033,23 @@ class BlobGUI(tk.Tk):
         • Fall back to the bundled read‑only copy.
         """
         # 1️⃣  User‑specific file (if it exists)
-        # Always load config.json from the same directory as gs3.py.
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+        user_path = _user_config_path()
+        if user_path.is_file():
+            path = str(user_path)
+        else:
+            # 2️⃣  Bundled default config
+            path = _resource_path("config.json")
+
         if not os.path.isfile(path):
             messagebox.showerror("Load error", f"Config not found:\n{path}")
-            return False
+            return
 
         try:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
         except Exception as e:
             messagebox.showerror("Load error", str(e))
-            return False
+            return
 
         # ---- keep the original variable‑setting logic unchanged ----
         for k, v in data.items():
@@ -2098,7 +2082,6 @@ class BlobGUI(tk.Tk):
             self._run_from(start_step)
         self._update_roi_status()
         self._update_rot_lbl()
-        return True
 
     # ── ROI PANEL ────────────────────────────────────────────────────────
     def _build_roi_panel(self):
