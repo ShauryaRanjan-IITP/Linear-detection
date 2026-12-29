@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "gs3_step2_after_roi_rotation_flip_before_padding",
+  "source_image_folder": "D:\\IIT-Patna\\Career\\Intern\\SEM-3\\company\\defect detection\\updating\\oriInputs\\input",
+  "gs3_config_path": "D:\\IIT-Patna\\Career\\Intern\\SEM-3\\company\\defect detection\\updating\\config.json",
+  "transform": {
+    "roi_rect": [
+      [
+        758,
+        80
+      ],
+      [
+        1874,
+        1506
+      ]
+    ],
+    "rotation": 270,
+    "flip_h": false,
+    "flip_v": false
+  },
+  "images": {
+    "1.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        159.39,
+        10.827
+      ],
+      "radius": 33.168
+    },
+    "11.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        213.713,
+        416.715
+      ],
+      "radius": 28.762
+    },
+    "12.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "13.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "14.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "15.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "16.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "17.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "18.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "19.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "1a.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        160.136,
+        15.485
+      ],
+      "radius": 31.911
+    },
+    "2.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        693.927,
+        847.977
+      ],
+      "radius": 36.456
+    },
+    "20.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "21.png": {
+      "reviewed": true,
+      "contains_void": false,
+      "width": 1426,
+      "height": 1116,
+      "center": null,
+      "radius": null
+    },
+    "2A.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        693.99,
+        848.628
+      ],
+      "radius": 37.788
+    },
+    "3A.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        820.912,
+        468.523
+      ],
+      "radius": 23.259
+    },
+    "4A.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        880.442,
+        636.64
+      ],
+      "radius": 27.466
+    },
+    "8.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        1266.781,
+        330.254
+      ],
+      "radius": 19.034
+    },
+    "9.png": {
+      "reviewed": true,
+      "contains_void": true,
+      "width": 1426,
+      "height": 1116,
+      "center": [
+        1191.142,
+        831.488
+      ],
+      "radius": 14.369
+    }
+  }
+}
